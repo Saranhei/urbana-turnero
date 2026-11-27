@@ -302,3 +302,5 @@ button.service:hover { border-color: var(--mauve); background: #fff; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+.calendar-links { display: grid; gap: 8px; margin-top: 16px; }

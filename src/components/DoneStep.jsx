@@ -5,6 +5,7 @@ import { PROFESSIONALS } from '../data/catalog.js'
 import { formatPrice, formatDuration } from '../domain/quote.js'
 import { formatLongDate, formatTime } from '../domain/slots.js'
 import { Sparkle } from './ui.jsx'
+import { downloadIcs, googleCalendarUrl } from '../domain/calendarLink.js'
 
 export function DoneStep({ booking, serviceName, onRestart }) {
   const [status, setStatus] = useState(booking.status)
@@ -57,8 +58,25 @@ export function DoneStep({ booking, serviceName, onRestart }) {
           )}
           <ul className="channels">
             {booking.channels.calendar && <li>Te enviamos la invitación a tu calendario por email.</li>}
-            {booking.channels.whatsapp && <li>Te vamos a mandar un recordatorio por WhatsApp el día anterior.</li>}
+            {booking.channels.whatsapp && <li>Te vamos a mandar un recordatorio por WhatsApp 2 días antes.</li>}
           </ul>
+          <div className="calendar-links">
+            <a
+              className="btn btn-primary btn-block"
+              href={googleCalendarUrl({ ...booking, serviceName, proName: pro })}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Agregar a Google Calendar
+            </a>
+            <button
+              type="button"
+              className="btn btn-ghost btn-block"
+              onClick={() => downloadIcs({ ...booking, serviceName, proName: pro })}
+            >
+              Agregar a iPhone / Outlook
+            </button>
+          </div>
         </section>
       )}
 

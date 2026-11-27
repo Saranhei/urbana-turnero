@@ -95,3 +95,13 @@ describe('contacto', () => {
     expect(validateContact({ name: 'Sol', email: 'sol@' })).toHaveProperty('email')
   })
 })
+
+describe('agregar al calendario', async () => {
+  const { googleCalendarUrl, icsContent } = await import('./calendarLink.js')
+  const booking = { id: 'x1', serviceName: 'Lifting', proName: 'Naty', date: '2026-11-28', start: 600, minutes: 60 }
+
+  it('convierte la hora de Argentina a UTC', () => {
+    expect(googleCalendarUrl(booking)).toContain('dates=20261128T130000Z%2F20261128T140000Z')
+    expect(icsContent(booking)).toContain('DTSTART:20261128T130000Z')
+  })
+})

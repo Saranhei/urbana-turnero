@@ -68,6 +68,7 @@ La clienta **no declara** ninguna condición de salud: solo confirma que leyó. 
 - Monto: 50% del **precio de lista**, redondeado a $100.
 - El turno queda "pendiente de seña" y el horario se reserva 30 minutos. En producción, si no se paga en ese tiempo, el horario se libera.
 - Al pagar con Mercado Pago, el turno pasa a "confirmado". En la demo el pago es simulado.
+- Con el turno confirmado, la clienta puede agregarlo a su calendario: botón "Agregar a Google Calendar" (link con el evento prellenado) o archivo .ics para iPhone y Outlook. Funciona en la demo, sin backend.
 
 ## CU-07 · Pedir presupuesto (servicios sin reserva online)
 
@@ -77,4 +78,4 @@ Micropigmentación capilar no tiene precio fijo: en lugar de reservar, la client
 
 - CU-08 · Reprogramar o cancelar desde el link del recordatorio, aplicando la política de 48 h hábiles.
 - CU-09 · La profesional ve sus turnos en su calendario, con los datos y las respuestas de la clienta en la descripción del evento.
-- CU-10 · Recordatorio automático por WhatsApp 24 h antes.
+- CU-10 · Recordatorio automático por WhatsApp 2 días antes del turno.

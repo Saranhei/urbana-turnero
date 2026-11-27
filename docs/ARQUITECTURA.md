@@ -37,7 +37,7 @@ React ──► /.netlify/functions/*  (Node)
              │                   crea la preferencia de Mercado Pago si es primera vez
              ├─ mp-webhook     → verifica la firma, consulta el pago y confirma el turno
              └─ reminders (programada, cada hora)
-                               → WhatsApp 24 h antes y libera las señas vencidas
+                               → WhatsApp 2 días antes y libera las señas vencidas
           Supabase (Postgres): clientas, reservas, estado de la seña
 ```
 

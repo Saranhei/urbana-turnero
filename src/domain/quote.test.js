@@ -1,0 +1,97 @@
+import { describe, expect, it } from 'vitest'
+import { findService } from '../data/catalog.js'
+import { blockingReason, missingAnswers, quote, requiredWarnings, visibleQuestions } from './quote.js'
+import { freeStarts, workWindow } from './slots.js'
+import { validateContact } from './contact.js'
+
+const svc = (id) => findService(id).service
+
+describe('quote', () => {
+  it('servicio simple: precio de lista y seña del 50%', () => {
+    const q = quote(svc('unas-nivelacion'), { primeraVez: 'no' })
+    expect(q.price).toBe(38400)
+    expect(q.deposit).toBe(19200)
+    expect(q.minutes).toBe(60)
+  })
+
+  it('suma remoción de trabajo ajeno y decoraciones por uña', () => {
+    const q = quote(svc('unas-capping'), {
+      primeraVez: 'si',
+      tieneTrabajoUnas: 'si',
+      removerUnas: 'si',
+      tipoTrabajoUnas: 'esculpidas',
+      decoSimple: 4,
+      decoCompleja: 2,
+    })
+    expect(q.price).toBe(43000 + 12000 + 4 * 480 + 2 * 960)
+    expect(q.minutes).toBe(90 + 30 + 4 * 3 + 2 * 6)
+  })
+
+  it('ignora respuestas de preguntas que quedaron ocultas', () => {
+    const q = quote(svc('unas-capping'), {
+      primeraVez: 'no', // oculta las preguntas de primera vez
+      tieneTrabajoUnas: 'si',
+      removerUnas: 'si',
+      tipoTrabajoUnas: 'esculpidas',
+    })
+    expect(q.price).toBe(43000)
+  })
+
+  it('micropigmentación: precio según primera sesión o retoque', () => {
+    expect(quote(svc('micro-cejas'), { sesion: 'primera', tecnica: 'combinadas' }).price).toBe(180000)
+    expect(quote(svc('micro-cejas'), { sesion: 'retoque', primeraEnUrbana: 'si', tecnica: 'combinadas' }).price).toBe(90000)
+    expect(quote(svc('micro-labios'), { sesion: 'retoque', primeraEnUrbana: 'si' }).deposit).toBe(50000)
+  })
+
+  it('pestañas: set y service tienen precios distintos', () => {
+    expect(quote(svc('pestanas-set'), { primeraVez: 'no', estilo: 'miami' }).price).toBe(52000)
+    expect(quote(svc('pestanas-service'), { condicionService: 'si', estilo: 'miami' }).price).toBe(45600)
+  })
+})
+
+describe('preguntas y avisos', () => {
+  it('muestra las preguntas de primera vez solo si corresponde', () => {
+    const ids = (a) => visibleQuestions(svc('pestanas-set'), a).map((q) => q.id)
+    expect(ids({ primeraVez: 'no' })).not.toContain('tienePestanas')
+    expect(ids({ primeraVez: 'si', tienePestanas: 'si', removerPestanas: 'si' })).toContain('tecnicaPrevia')
+  })
+
+  it('detecta preguntas sin responder', () => {
+    expect(missingAnswers(svc('micro-cejas'), {}).map((q) => q.id)).toEqual(['sesion', 'tecnica'])
+  })
+
+  it('bloquea el service si el set no es de Urbana', () => {
+    expect(blockingReason(svc('pestanas-service'), { condicionService: 'no' })).toMatch(/set nuevo/)
+    expect(blockingReason(svc('pestanas-service'), { condicionService: 'si' })).toBeNull()
+  })
+
+  it('micropigmentación siempre pide contraindicaciones; un trabajo previo suma otro aviso', () => {
+    expect(requiredWarnings(svc('micro-pecas'), { sesion: 'primera', trabajoPrevio: 'no' })).toEqual(['microContraindicaciones'])
+    expect(requiredWarnings(svc('micro-pecas'), { sesion: 'primera', trabajoPrevio: 'si' })).toContain('microTrabajoPrevio')
+  })
+})
+
+describe('horarios', () => {
+  const anto = { schedule: { 1: [9, 18], 6: [9, 18] } }
+
+  it('no ofrece turnos que pisan otros o que terminan después del cierre', () => {
+    const starts = freeStarts({ window: [9 * 60, 12 * 60], busy: [{ start: 600, end: 660 }], duration: 60 })
+    expect(starts).toEqual([540, 660])
+  })
+
+  it('respeta los días del servicio (bronceado de martes a viernes)', () => {
+    expect(workWindow(anto, { days: [2, 3, 4, 5] }, '2026-11-30')).toBeNull() // lunes
+  })
+
+  it('respeta el horario reducido del servicio (maquillaje sábados hasta 16:30)', () => {
+    expect(workWindow(anto, { hours: { 6: [9, 16.5] } }, '2026-11-28')).toEqual([540, 990])
+  })
+})
+
+describe('contacto', () => {
+  it('exige nombre y al menos email o teléfono', () => {
+    expect(validateContact({ name: 'Sol' })).toHaveProperty('contact')
+    expect(validateContact({ name: 'Sol', phone: '11 5555-1234' })).toEqual({})
+    expect(validateContact({ name: 'Sol', email: 'sol@' })).toHaveProperty('email')
+  })
+})

@@ -21,9 +21,10 @@ describe('quote', () => {
     expect(quote(svc('unas-nivelacion'), { removerUnas: 'no', disenoUnas: 'simple' }).minutes).toBe(75)
   })
 
-  it('Naty suma media hora en pestañas; Anto no', async () => {
+  it('Naty suma media hora en pestañas, con tope de 2 h; Anto no', async () => {
     const { minutesWith } = await import('../data/catalog.js')
-    expect(minutesWith('naty', 'pestanas-set', 120)).toBe(150)
+    expect(minutesWith('naty', 'pestanas-set', 75)).toBe(105)
+    expect(minutesWith('naty', 'pestanas-set', 120)).toBe(120) // remoción + aplicación: tope
     expect(minutesWith('anto', 'pestanas-set', 120)).toBe(120)
     expect(minutesWith('naty', 'fac-basica', 60)).toBe(60)
   })
@@ -53,7 +54,7 @@ describe('quote', () => {
 
 describe('preguntas y avisos', () => {
   it('suma la remoción solo si hay extensiones de otro salón', () => {
-    expect(quote(svc('pestanas-set'), { removerPestanas: 'si', estilo: 'clasicas' })).toMatchObject({ price: 48000 + 12000, minutes: 120 + 30 })
+    expect(quote(svc('pestanas-set'), { removerPestanas: 'si', estilo: 'clasicas' })).toMatchObject({ price: 48000 + 12000, minutes: 75 + 30 })
     expect(quote(svc('pestanas-set'), { removerPestanas: 'no', estilo: 'clasicas' }).price).toBe(48000)
   })
 

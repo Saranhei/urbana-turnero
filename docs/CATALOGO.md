@@ -13,7 +13,7 @@ Todo lo que ve la clienta sale de [`src/data/catalog.js`](../src/data/catalog.js
 - **Popup obligatorio**: agregar el aviso en `WARNINGS` y su id en `warnings` del servicio. Para que aparezca según una respuesta: `warning: { value: 'si', warning: 'idDelAviso' }` en la pregunta.
 - **Días u horarios especiales de un servicio**: `days: [2, 3, 4, 5]` (0 = domingo) u `hours: { 6: [9, 16.5] }`.
 - **Horario de una profesional**: `schedule` en `PROFESSIONALS`.
-- **Profesional que tarda más**: `extraMinutes: { pestanas: 30 }` en `PROFESSIONALS` (minutos extra por categoría).
+- **Profesional que tarda más**: `extraMinutes: { pestanas: 30 }` en `PROFESSIONALS` (minutos extra por categoría) y `maxMinutes: { pestanas: 120 }` para el tope.
 
 Después de cambiar algo, correr `npm test`.
 
@@ -23,8 +23,8 @@ Las duraciones marcadas `// ESTIMADA` en el código no están en el catálogo y 
 
 | Servicio | Estimado |
 |---|---|
-| Extensiones set nuevo | 2 h (clásicas) a 3 h (Hollywood, anime) |
-| Service de extensiones | 1 h 30 |
+| Extensiones set nuevo (Anto) | 1 h 15 (clásicas) a 1 h 30 |
+| Service de extensiones (Anto) | 1 h |
 | Lifting | 1 h |
 | Remoción de extensiones | 30 min (+30 min si se hace antes de un lifting) |
 | Remoción de un trabajo de otro salón (uñas o pestañas) | 30 min |
@@ -36,7 +36,7 @@ Las duraciones marcadas `// ESTIMADA` en el código no están en el catálogo y 
 | Micropigmentación, retoque | 1 h a 1 h 30 |
 | Maquillaje / peinado / combo | 1 h 30 / 1 h 30 / 2 h 30 |
 | Diseño de uñas | +15 min (simple), +30 min (complejo); pies con diseño +15 min |
-| Turnos de pestañas con Naty | +30 min sobre lo que tarda Anto |
+| Turnos de pestañas con Naty | +30 min sobre lo que tarda Anto, con tope de 2 h (remoción + aplicación) |
 
 Otros puntos abiertos:
 

@@ -52,7 +52,7 @@ La clienta **no declara** ninguna condición de salud: solo confirma que leyó. 
 ## CU-04 · Elegir profesional, día y horario
 
 - Si el servicio lo hacen varias (pestañas y lifting: Anto o Naty), puede elegir una o "Me da igual". Con "Me da igual" se unen las agendas y debajo de cada horario se ve quién está libre.
-- Naty tarda un poco más que Anto: sus turnos de pestañas duran 30 minutos más. La duración que se ve y el hueco que se busca en la agenda dependen de quién atiende.
+- Naty tarda un poco más que Anto: sus turnos de pestañas duran 30 minutos más, con un tope de 2 h (el peor caso, remoción + aplicación). La duración que se ve y el hueco que se busca en la agenda dependen de quién atiende.
 - Solo se muestran días con al menos un horario libre en las próximas 4 semanas.
 - Un horario se ofrece solo si el turno entero (con la duración estimada) entra antes del cierre y no pisa otro turno.
 - No se ofrecen horarios con menos de 2 horas de anticipación.

@@ -169,15 +169,16 @@ const decoracionManos = [
 // --- Pestañas --------------------------------------------------------------
 const ESTILOS_PESTANAS = [
   // [value, label, precio set, precio service, minutos set]
-  ['clasicas', 'Clásicas (1D)', 48000, 40800, 120],
-  ['natural', 'Natural (Art 3–4D)', 50400, 43200, 150],
-  ['wet', 'Wet effect (Art 3D)', 50400, 43200, 150],
-  ['marrones', 'Marrones', 56000, 45600, 150],
-  ['hawaiano', 'Hawaiano (Tech 3D)', 50400, 43200, 150],
-  ['foxy', 'Foxy (Tech 3 LU)', 50400, 43200, 150],
-  ['miami', 'Vol Miami (Tech 4D)', 52000, 45600, 150],
-  ['hollywood', 'Hollywood (Tech 5D)', 49200, 45600, 180],
-  ['anime', 'Anime effect (Tech + spike)', 51600, 48000, 180],
+  // Minutos de Anto (ESTIMADOS). Naty suma media hora, con un tope de 2 h.
+  ['clasicas', 'Clásicas (1D)', 48000, 40800, 75],
+  ['natural', 'Natural (Art 3–4D)', 50400, 43200, 90],
+  ['wet', 'Wet effect (Art 3D)', 50400, 43200, 90],
+  ['marrones', 'Marrones', 56000, 45600, 90],
+  ['hawaiano', 'Hawaiano (Tech 3D)', 50400, 43200, 90],
+  ['foxy', 'Foxy (Tech 3 LU)', 50400, 43200, 90],
+  ['miami', 'Vol Miami (Tech 4D)', 52000, 45600, 90],
+  ['hollywood', 'Hollywood (Tech 5D)', 49200, 45600, 90],
+  ['anime', 'Anime effect (Tech + spike)', 51600, 48000, 90],
 ]
 
 function estiloPestanas(kind) {
@@ -185,7 +186,7 @@ function estiloPestanas(kind) {
     value,
     label,
     price: kind === 'set' ? set : service,
-    minutes: kind === 'set' ? minutes : 90,
+    minutes: kind === 'set' ? minutes : 60,
   }))
   if (kind === 'set') {
     options.push({
@@ -193,7 +194,7 @@ function estiloPestanas(kind) {
       label: 'No sé, lo definimos juntas en el turno',
       help: 'Calculamos con un precio estimado; el final depende del diseño.',
       price: 50400,
-      minutes: 150,
+      minutes: 90,
     })
   }
   return {
@@ -276,15 +277,17 @@ const bySesion = (primera, retoque) => ({ by: 'sesion', values: { primera, retoq
 // ---------------------------------------------------------------------------
 // Profesionales. `schedule`: día de la semana (0 = domingo) → [desde, hasta] en horas.
 // `extraMinutes`: minutos que se suman a sus turnos, por categoría.
+// `maxMinutes`: tope de duración de sus turnos, por categoría.
 // ---------------------------------------------------------------------------
 const LUN_A_SAB = { 1: [9, 18], 2: [9, 18], 3: [9, 18], 4: [9, 18], 5: [9, 18], 6: [9, 18] }
 
 export const PROFESSIONALS = [
   { id: 'angie', name: 'Angie', schedule: LUN_A_SAB },
   { id: 'anto', name: 'Anto', schedule: LUN_A_SAB },
-  // Naty tarda un poco más que Anto en los servicios que hacen las dos:
-  // a sus turnos de pestañas se les suma media hora.
-  { id: 'naty', name: 'Naty', schedule: { 6: [9, 18] }, extraMinutes: { pestanas: 30 } },
+  // Naty tarda un poco más que Anto en los servicios que hacen las dos: a sus
+  // turnos de pestañas se les suma media hora, pero nunca pasan de 2 h
+  // (el peor caso, remoción + aplicación).
+  { id: 'naty', name: 'Naty', schedule: { 6: [9, 18] }, extraMinutes: { pestanas: 30 }, maxMinutes: { pestanas: 120 } },
 ]
 
 // ---------------------------------------------------------------------------
@@ -669,8 +672,10 @@ export const STUDIO = {
 /** Duración del turno con una profesional en particular (suma su tiempo extra). */
 export function minutesWith(proId, serviceId, baseMinutes) {
   const pro = PROFESSIONALS.find((p) => p.id === proId)
-  const found = findService(serviceId)
-  return baseMinutes + (pro?.extraMinutes?.[found?.category.id] ?? 0)
+  const categoryId = findService(serviceId)?.category.id
+  const minutes = baseMinutes + (pro?.extraMinutes?.[categoryId] ?? 0)
+  const max = pro?.maxMinutes?.[categoryId]
+  return max ? Math.min(minutes, max) : minutes
 }
 
 export function findService(serviceId) {

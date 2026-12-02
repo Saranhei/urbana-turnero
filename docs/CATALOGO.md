@@ -26,7 +26,7 @@ Las duraciones marcadas `// ESTIMADA` en el código no están en el catálogo y 
 | Service de extensiones | 1 h 30 |
 | Lifting | 1 h |
 | Remoción de extensiones | 30 min (+30 min si se hace antes de un lifting) |
-| Remoción de un trabajo de uñas ajeno | 15 a 30 min, según el tipo |
+| Remoción de un trabajo de otro salón (uñas o pestañas) | 30 min |
 | Soft gel, service acrílico | 1 h 30 |
 | Pies y remociones de uñas | 45 min a 1 h |
 | Cejas | 20 min a 1 h |

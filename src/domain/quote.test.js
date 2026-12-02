@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { findService } from '../data/catalog.js'
-import { blockingReason, missingAnswers, quote, requiredWarnings, visibleQuestions } from './quote.js'
+import { blockingReason, missingAnswers, quote, requiredWarnings } from './quote.js'
 import { freeStarts, workWindow } from './slots.js'
 import { validateContact } from './contact.js'
 
@@ -8,7 +8,7 @@ const svc = (id) => findService(id).service
 
 describe('quote', () => {
   it('servicio simple: precio de lista y seña del 50%', () => {
-    const q = quote(svc('unas-nivelacion'), { tieneTrabajoUnas: 'no' })
+    const q = quote(svc('unas-nivelacion'), { removerUnas: 'no' })
     expect(q.price).toBe(38400)
     expect(q.deposit).toBe(19200)
     expect(q.minutes).toBe(60)
@@ -16,9 +16,7 @@ describe('quote', () => {
 
   it('suma remoción de trabajo de otro salón y decoraciones por uña', () => {
     const q = quote(svc('unas-capping'), {
-      tieneTrabajoUnas: 'si',
-      dondeUnas: 'otro',
-      tipoTrabajoUnas: 'esculpidas',
+      removerUnas: 'si',
       decoSimple: 4,
       decoCompleja: 2,
     })
@@ -27,12 +25,14 @@ describe('quote', () => {
   })
 
   it('ignora respuestas de preguntas que quedaron ocultas', () => {
-    const q = quote(svc('unas-capping'), {
-      tieneTrabajoUnas: 'si',
-      dondeUnas: 'urbana', // trabajo de Urbana: no se pregunta el tipo ni se cobra remoción
-      tipoTrabajoUnas: 'esculpidas',
+    const q = quote(svc('micro-cejas'), {
+      sesion: 'retoque', // oculta la pregunta de trabajo previo
+      primeraEnUrbana: 'si',
+      trabajoPrevio: 'si',
+      tecnica: 'microblading',
     })
-    expect(q.price).toBe(43000)
+    expect(requiredWarnings(svc('micro-cejas'), { sesion: 'retoque', trabajoPrevio: 'si' })).not.toContain('microTrabajoPrevio')
+    expect(q.price).toBe(72000)
   })
 
   it('micropigmentación: precio según primera sesión o retoque', () => {
@@ -42,17 +42,15 @@ describe('quote', () => {
   })
 
   it('pestañas: set y service tienen precios distintos', () => {
-    expect(quote(svc('pestanas-set'), { tienePestanas: 'no', estilo: 'miami' }).price).toBe(52000)
+    expect(quote(svc('pestanas-set'), { removerPestanas: 'no', estilo: 'miami' }).price).toBe(52000)
     expect(quote(svc('pestanas-service'), { condicionService: 'si', estilo: 'miami' }).price).toBe(45600)
   })
 })
 
 describe('preguntas y avisos', () => {
-  it('pregunta la técnica solo si las extensiones son de otro salón', () => {
-    const ids = (a) => visibleQuestions(svc('pestanas-set'), a).map((q) => q.id)
-    expect(ids({ tienePestanas: 'si', dondePestanas: 'urbana' })).not.toContain('tecnicaPrevia')
-    expect(ids({ tienePestanas: 'si', dondePestanas: 'otro' })).toContain('tecnicaPrevia')
-    expect(quote(svc('pestanas-set'), { tienePestanas: 'si', dondePestanas: 'otro', tecnicaPrevia: 'foxy', estilo: 'clasicas' }).price).toBe(48000 + 12000)
+  it('suma la remoción solo si hay extensiones de otro salón', () => {
+    expect(quote(svc('pestanas-set'), { removerPestanas: 'si', estilo: 'clasicas' })).toMatchObject({ price: 48000 + 12000, minutes: 120 + 30 })
+    expect(quote(svc('pestanas-set'), { removerPestanas: 'no', estilo: 'clasicas' }).price).toBe(48000)
   })
 
   it('lifting: suma remoción si tiene extensiones, de donde sean', () => {

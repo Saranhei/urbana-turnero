@@ -129,55 +129,23 @@ export const POLICIES = {
 const REMOCION_UNAS = 12000 // "Remoción acrílico/gel (para colocar)"
 
 /**
- * No importa si es su primera vez en Urbana: lo que cambia el turno es si
- * viene con un trabajo hecho en otro salón, porque hay que removerlo.
+ * Lo único que cambia el turno es si viene con un trabajo de OTRO salón: hay
+ * que retirarlo entero y eso lleva más tiempo. Si es de Urbana, ya se sabe
+ * que va con service, así que no se pregunta el tipo ni la técnica.
  */
+const removerUnas = {
+  id: 'removerUnas',
+  label: '¿Tenés un trabajo de otro salón para remover?',
+  help: 'Acrílico, soft gel, semipermanente… se retira todo antes del nuevo trabajo.',
+  type: 'radio',
+  options: [
+    { value: 'no', label: 'No' },
+    { value: 'si', label: 'Sí, de otro salón', price: REMOCION_UNAS, minutes: 30 },
+  ],
+}
+
 function intakeUnas() {
-  return [
-    {
-      id: 'tieneTrabajoUnas',
-      label: '¿Tenés algo hecho en las manos ahora?',
-      type: 'radio',
-      options: [
-        { value: 'si', label: 'Sí' },
-        { value: 'no', label: 'No, vengo con las uñas naturales' },
-      ],
-    },
-    {
-      id: 'dondeUnas',
-      label: '¿Dónde te lo hiciste?',
-      type: 'radio',
-      showIf: { q: 'tieneTrabajoUnas', in: ['si'] },
-      options: [
-        { value: 'urbana', label: 'En Urbana' },
-        { value: 'otro', label: 'En otro salón', help: 'Hay que removerlo antes del nuevo trabajo.' },
-      ],
-    },
-    {
-      id: 'tipoTrabajoUnas',
-      label: '¿Qué tipo de trabajo es?',
-      help: 'Se suma la remoción para colocar el nuevo.',
-      type: 'radio',
-      showIf: { q: 'dondeUnas', in: ['otro'] },
-      options: [
-        { value: 'semi', label: 'Esmaltado semipermanente', price: REMOCION_UNAS, minutes: 15 },
-        { value: 'gel', label: 'Nivelación en gel o soft gel', price: REMOCION_UNAS, minutes: 20 },
-        { value: 'capping', label: 'Capping acrílico', price: REMOCION_UNAS, minutes: 25 },
-        { value: 'esculpidas', label: 'Esculpidas acrílicas', price: REMOCION_UNAS, minutes: 30 },
-        { value: 'nose', label: 'No sé', price: REMOCION_UNAS, minutes: 30 },
-      ],
-    },
-    {
-      id: 'algunaVezUnas',
-      label: '¿Alguna vez te hiciste las uñas?',
-      type: 'radio',
-      showIf: { q: 'tieneTrabajoUnas', in: ['no'] },
-      options: [
-        { value: 'si', label: 'Sí' },
-        { value: 'no', label: 'No, sería la primera vez' },
-      ],
-    },
-  ]
+  return [removerUnas]
 }
 
 const decoracionManos = [
@@ -240,51 +208,14 @@ function estiloPestanas(kind) {
 
 const intakePestanas = [
   {
-    id: 'tienePestanas',
-    label: '¿Tenés extensiones puestas ahora?',
+    id: 'removerPestanas',
+    label: '¿Tenés extensiones de otro salón para remover?',
+    help: 'Se retiran antes de colocar el set nuevo.',
     type: 'radio',
     options: [
-      { value: 'si', label: 'Sí' },
       { value: 'no', label: 'No' },
+      { value: 'si', label: 'Sí, de otro salón', price: 12000, minutes: 30 }, // "Remoción para colocar otro set"
     ],
-  },
-  {
-    id: 'dondePestanas',
-    label: '¿Dónde te las hiciste?',
-    type: 'radio',
-    showIf: { q: 'tienePestanas', in: ['si'] },
-    options: [
-      { value: 'urbana', label: 'En Urbana', help: 'Si tienen 21 días o menos, quizás te alcanza con un service.' },
-      { value: 'otro', label: 'En otro salón', help: 'Hay que removerlas antes del set nuevo.' },
-    ],
-  },
-  {
-    id: 'algunaVezPestanas',
-    label: '¿Alguna vez te hiciste extensiones de pestañas?',
-    type: 'radio',
-    showIf: { q: 'tienePestanas', in: ['no'] },
-    options: [
-      { value: 'si', label: 'Sí' },
-      { value: 'no', label: 'No, sería la primera vez' },
-    ],
-  },
-  {
-    id: 'tecnicaPrevia',
-    label: '¿Qué técnica tenés puesta?',
-    help: 'Se suma la remoción para colocar otro set.',
-    type: 'radio',
-    showIf: { q: 'dondePestanas', in: ['otro'] },
-    options: [
-      { value: 'ppp', label: 'Pelo por pelo / clásicas' },
-      { value: 'humedo', label: 'Efecto húmedo (wet)' },
-      { value: 'rimel', label: 'Efecto rímel' },
-      { value: 'foxy', label: 'Foxy' },
-      { value: 'tecno', label: 'Tecnológicas (hawaiano, Miami, Hollywood, anime)' },
-      { value: 'volNatural', label: 'Volumen natural' },
-      { value: 'volRuso', label: 'Volumen ruso' },
-      { value: '3d', label: '3D' },
-      { value: 'nose', label: 'No sé' },
-    ].map((o) => ({ ...o, price: 12000, minutes: 20 })),
   },
 ]
 

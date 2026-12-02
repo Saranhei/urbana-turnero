@@ -9,8 +9,8 @@
  */
 import { useEffect, useMemo, useState } from 'react'
 import { api } from './api/index.js'
-import { CATEGORIES, STUDIO, WARNINGS, findService, minutesWith } from './data/catalog.js'
-import { blockingReason, formatDuration, formatPrice, missingAnswers, quote, requiredWarnings } from './domain/quote.js'
+import { CATEGORIES, STUDIO, WARNINGS, findService } from './data/catalog.js'
+import { blockingReason, formatPrice, missingAnswers, quote, requiredWarnings } from './domain/quote.js'
 import { formatLongDate, formatTime } from './domain/slots.js'
 import { Questions } from './components/Questions.jsx'
 import { WarningModal } from './components/WarningModal.jsx'
@@ -140,10 +140,6 @@ export default function App() {
     }
   }
 
-  // Si ya se sabe quién atiende (eligió profesional u horario), la duración es la de ella.
-  const chosenPro = schedule.pros?.[0] ?? (schedule.proChoice !== 'any' ? schedule.proChoice : null)
-  const summaryMinutes = q && chosenPro ? minutesWith(chosenPro, serviceId, q.minutes) : q?.minutes
-
   const stepIndex = STEP_ORDER.indexOf(step)
   const showSummary = q && ['questions', 'schedule', 'contact'].includes(step)
 
@@ -265,9 +261,7 @@ export default function App() {
         <aside className="summary" aria-label="Resumen">
           <div>
             <p className="summary-name">{service.name}</p>
-            <p className="summary-meta">
-              {summaryMinutes > 0 ? `aprox. ${formatDuration(summaryMinutes)}` : 'Elegí una opción'}
-            </p>
+            {!q.price && <p className="summary-meta">Elegí una opción</p>}
           </div>
           {q.price > 0 && (
             <div className="summary-price">

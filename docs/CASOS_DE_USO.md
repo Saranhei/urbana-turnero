@@ -6,7 +6,7 @@ Actor principal: **la clienta**, desde el celular. Actores secundarios: **las pr
 
 1. La clienta elige una categoría (Pestañas, Uñas, Micropigmentación, Cejas, Faciales, Bronceado, Maquillaje & peinado).
 2. Elige el servicio. Ve el precio de lista, o "según opción" cuando depende de lo que elija.
-3. Responde las preguntas del servicio (CU-02). Abajo ve en todo momento la duración estimada, el total y la seña.
+3. Responde las preguntas del servicio (CU-02). Abajo ve en todo momento el total y la seña.
 4. Si el servicio tiene avisos, los lee y los acepta (CU-03).
 5. Elige profesional (o "Me da igual"), día y horario (CU-04).
 6. Completa nombre y email o teléfono, y acepta las políticas (CU-05).
@@ -18,7 +18,7 @@ Actor principal: **la clienta**, desde el celular. Actores secundarios: **las pr
 
 ## CU-02 · Responder las preguntas del servicio
 
-Las preguntas sirven para estimar **cuánto dura** el turno (y así ofrecer horarios donde realmente entra) y **cuánto cuesta**.
+Las preguntas sirven para estimar **cuánto dura** el turno (y así ofrecer horarios donde realmente entra) y **cuánto cuesta**. La duración es información interna para agendar: la clienta **no la ve** en ninguna pantalla.
 
 - **Opción única** (indicador en forma de estrella): ej. técnica de cejas, largo de las esculpidas, diseño de pestañas.
 - **Varias opciones** (checkbox): extras como pestañas inferiores o laminado de cejas.
@@ -52,7 +52,7 @@ La clienta **no declara** ninguna condición de salud: solo confirma que leyó. 
 ## CU-04 · Elegir profesional, día y horario
 
 - Si el servicio lo hacen varias (pestañas y lifting: Anto o Naty), puede elegir una o la opción conjunta "Anto o Naty". Con la opción conjunta se unen las agendas y debajo de cada horario se ve quién está libre.
-- Naty tarda un poco más que Anto: sus turnos de pestañas duran 30 minutos más, con un tope de 2 h (el peor caso, remoción + aplicación). La duración que se ve y el hueco que se busca en la agenda dependen de quién atiende.
+- Naty tarda un poco más que Anto: sus turnos de pestañas duran 30 minutos más, con un tope de 2 h (el peor caso, remoción + aplicación). El hueco que se busca en la agenda depende de quién atiende.
 - Solo se muestran días con al menos un horario libre en las próximas 4 semanas.
 - Un horario se ofrece solo si el turno entero (con la duración estimada) entra antes del cierre y no pisa otro turno.
 - No se ofrecen horarios con menos de 2 horas de anticipación.

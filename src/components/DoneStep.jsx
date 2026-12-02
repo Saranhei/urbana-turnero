@@ -2,7 +2,7 @@
 import { useState } from 'react'
 import { api } from '../api/index.js'
 import { PROFESSIONALS } from '../data/catalog.js'
-import { formatPrice, formatDuration } from '../domain/quote.js'
+import { formatPrice } from '../domain/quote.js'
 import { formatLongDate, formatTime } from '../domain/slots.js'
 import { Sparkle } from './ui.jsx'
 import { downloadIcs, googleCalendarUrl } from '../domain/calendarLink.js'
@@ -31,7 +31,6 @@ export function DoneStep({ booking, serviceName, onRestart }) {
           <div><dt>Día</dt><dd>{formatLongDate(booking.date)}</dd></div>
           <div><dt>Hora</dt><dd>{formatTime(booking.start)} h</dd></div>
           <div><dt>Con</dt><dd>{pro}</dd></div>
-          <div><dt>Duración</dt><dd>aprox. {formatDuration(booking.minutes)}</dd></div>
           <div><dt>Total</dt><dd>{formatPrice(booking.price)}</dd></div>
         </dl>
       </div>

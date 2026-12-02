@@ -1,9 +1,12 @@
-/** Paso de elegir profesional, día y horario. */
+/**
+ * Paso de elegir profesional, día y horario.
+ * La duración del turno (que depende de las respuestas y de quién atiende)
+ * se usa solo para buscar huecos en la agenda: la clienta no la ve.
+ */
 import { useEffect, useState } from 'react'
 import { api } from '../api/index.js'
-import { PROFESSIONALS, minutesWith } from '../data/catalog.js'
+import { PROFESSIONALS } from '../data/catalog.js'
 import { formatDay, formatTime } from '../domain/slots.js'
-import { formatDuration } from '../domain/quote.js'
 import { WhatsAppIcon, MENSAJES, whatsappUrl } from './ui.jsx'
 
 export function Schedule({ service, answers, minutes, value, onChange }) {
@@ -44,7 +47,6 @@ export function Schedule({ service, answers, minutes, value, onChange }) {
 
   return (
     <div className="schedule">
-      <DurationNote service={service} pros={pros} proChoice={proChoice} minutes={minutes} />
 
       {pros.length > 1 && (
         <section className="block">
@@ -134,28 +136,3 @@ export function Schedule({ service, answers, minutes, value, onChange }) {
   )
 }
 
-/** Duración del turno; si cambia según quién atiende, se aclara por profesional. */
-function DurationNote({ service, pros, proChoice, minutes }) {
-  const shown = proChoice === 'any' ? pros : pros.filter((p) => p.id === proChoice)
-  const durations = shown.map((p) => ({ name: p.name, minutes: minutesWith(p.id, service.id, minutes) }))
-  const allSame = durations.every((d) => d.minutes === durations[0].minutes)
-  if (allSame) {
-    return (
-      <p className="duration-note">
-        Tu turno dura aproximadamente <strong>{formatDuration(durations[0]?.minutes ?? minutes)}</strong>.
-      </p>
-    )
-  }
-  return (
-    <p className="duration-note">
-      Tu turno dura aproximadamente{' '}
-      {durations.map((d, i) => (
-        <span key={d.name}>
-          {i > 0 && ' y '}
-          <strong>{formatDuration(d.minutes)}</strong> con {d.name}
-        </span>
-      ))}
-      .
-    </p>
-  )
-}

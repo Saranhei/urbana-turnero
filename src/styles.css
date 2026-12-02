@@ -190,7 +190,6 @@ button.service:hover { border-color: var(--mauve); background: #fff; }
 .link-wa { display: inline-block; margin: 4px 0 8px; color: var(--plum); font-size: 14px; }
 
 /* ---------- Agenda ---------- */
-.duration-note { margin: -8px 0 20px; color: var(--ink-soft); font-weight: 300; }
 .block { margin-bottom: 24px; }
 .block-title { font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--mauve); font-weight: 400; margin: 0 0 10px; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }

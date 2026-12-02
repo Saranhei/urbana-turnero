@@ -4,7 +4,7 @@ import { api } from '../api/index.js'
 import { PROFESSIONALS, minutesWith } from '../data/catalog.js'
 import { formatDay, formatTime } from '../domain/slots.js'
 import { formatDuration } from '../domain/quote.js'
-import { ChatIcon, MENSAJES, whatsappUrl } from './ui.jsx'
+import { WhatsAppIcon, MENSAJES, whatsappUrl } from './ui.jsx'
 
 export function Schedule({ service, answers, minutes, value, onChange }) {
   const { proChoice, date, start } = value
@@ -124,7 +124,7 @@ export function Schedule({ service, answers, minutes, value, onChange }) {
         target="_blank"
         rel="noopener noreferrer"
       >
-        <ChatIcon size={20} />
+        <WhatsAppIcon size={26} />
         <span>
           <strong>¿No encontrás un horario que te sirva?</strong>
           <span>Escribile a Anto por WhatsApp y lo coordinamos.</span>

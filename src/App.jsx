@@ -17,7 +17,7 @@ import { WarningModal } from './components/WarningModal.jsx'
 import { Schedule } from './components/Schedule.jsx'
 import { ContactStep } from './components/ContactStep.jsx'
 import { DoneStep } from './components/DoneStep.jsx'
-import { ChatIcon, MENSAJES, Sparkle, StepTitle, WhatsAppButton, whatsappUrl } from './components/ui.jsx'
+import { WhatsAppIcon, MENSAJES, Sparkle, StepTitle, WhatsAppButton, whatsappUrl } from './components/ui.jsx'
 
 const BASE = import.meta.env.BASE_URL
 const EMPTY_CONTACT = { name: '', email: '', phone: '' }
@@ -168,7 +168,7 @@ export default function App() {
           rel="noopener noreferrer"
           aria-label="Escribile a Anto por WhatsApp"
         >
-          <ChatIcon />
+          <WhatsAppIcon size={22} />
         </a>
       </header>
 

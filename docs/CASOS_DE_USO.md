@@ -82,7 +82,7 @@ El número se configura con la variable `VITE_WHATSAPP_NUMBER`. Cada botón abre
 
 | Dónde | Mensaje precargado |
 |---|---|
-| Ícono de chat arriba a la derecha, en todas las pantallas | "¡Hola Anto! Quería más info sobre los servicios de Urbana." Si ya eligió un servicio, lo nombra. |
+| Ícono de WhatsApp arriba a la derecha, en todas las pantallas | "¡Hola Anto! Quería más info sobre los servicios de Urbana." Si ya eligió un servicio, lo nombra. |
 | Debajo de los horarios: "¿No encontrás un horario que te sirva?" | "¡Hola Anto! Quería sacar turno para *servicio* (con *profesional*), pero no encontré un horario que me sirva. ¿Tienen algún otro disponible?" |
 | Servicios sin reserva online (capilar) | Pide presupuesto del servicio. |
 | Popups de contraindicaciones y respuestas que bloquean | Consulta antes de reservar. |

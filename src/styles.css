@@ -317,7 +317,7 @@ button.service:hover { border-color: var(--mauve); background: #fff; }
   background: var(--paper); transition: background 0.2s, border-color 0.2s;
 }
 .no-slot:hover { background: #fff; border-color: var(--plum); }
-.no-slot svg { flex: none; color: var(--plum); }
+.no-slot svg { flex: none; }
 .no-slot > span { display: flex; flex-direction: column; font-size: 14px; }
 .no-slot strong { font-weight: 500; }
 .no-slot > span > span { color: var(--ink-soft); font-weight: 300; }

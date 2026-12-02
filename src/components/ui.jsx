@@ -1,4 +1,5 @@
 /** Piezas visuales chicas que se reusan en todo el flujo. */
+import { siWhatsapp } from 'simple-icons'
 
 /** El destello de cuatro puntas del logo de Urbana. */
 export function Sparkle({ filled = false, size = 18, className = '' }) {
@@ -37,17 +38,11 @@ export function whatsappUrl(text) {
   return WHATSAPP ? `https://wa.me/${WHATSAPP}?text=${message}` : `https://wa.me/?text=${message}`
 }
 
-export function ChatIcon({ size = 18 }) {
+/** Ícono oficial de WhatsApp (simple-icons, licencia CC0), con su verde de marca. */
+export function WhatsAppIcon({ size = 20 }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true">
-      <path
-        d="M4 12a8 8 0 1 1 3.6 6.7L4 20l1.3-3.5A7.9 7.9 0 0 1 4 12z"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinejoin="round"
-      />
-      <path d="M9 10.5h6M9 13.5h4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+      <path d={siWhatsapp.path} fill={`#${siWhatsapp.hex}`} />
     </svg>
   )
 }

@@ -126,49 +126,31 @@ export const POLICIES = {
 // ---------------------------------------------------------------------------
 // Preguntas reutilizables
 // ---------------------------------------------------------------------------
-const primeraVez = {
-  id: 'primeraVez',
-  label: '¿Es tu primera vez atendiéndote en Urbana?',
-  type: 'radio',
-  options: [
-    { value: 'si', label: 'Sí, es mi primera vez' },
-    { value: 'no', label: 'No, ya vine antes' },
-  ],
-}
-
 const REMOCION_UNAS = 12000 // "Remoción acrílico/gel (para colocar)"
 
+/**
+ * No importa si es su primera vez en Urbana: lo que cambia el turno es si
+ * viene con un trabajo hecho en otro salón, porque hay que removerlo.
+ */
 function intakeUnas() {
   return [
-    primeraVez,
-    {
-      id: 'algunaVezUnas',
-      label: '¿Alguna vez te hiciste las uñas?',
-      type: 'radio',
-      showIf: { q: 'primeraVez', in: ['si'] },
-      options: [
-        { value: 'si', label: 'Sí' },
-        { value: 'no', label: 'No, nunca' },
-      ],
-    },
     {
       id: 'tieneTrabajoUnas',
       label: '¿Tenés algo hecho en las manos ahora?',
       type: 'radio',
-      showIf: { q: 'primeraVez', in: ['si'] },
       options: [
         { value: 'si', label: 'Sí' },
         { value: 'no', label: 'No, vengo con las uñas naturales' },
       ],
     },
     {
-      id: 'removerUnas',
-      label: '¿Hay que remover un trabajo hecho por otra persona?',
+      id: 'dondeUnas',
+      label: '¿Dónde te lo hiciste?',
       type: 'radio',
       showIf: { q: 'tieneTrabajoUnas', in: ['si'] },
       options: [
-        { value: 'si', label: 'Sí, hay que sacarlo' },
-        { value: 'no', label: 'No' },
+        { value: 'urbana', label: 'En Urbana' },
+        { value: 'otro', label: 'En otro salón', help: 'Hay que removerlo antes del nuevo trabajo.' },
       ],
     },
     {
@@ -176,13 +158,23 @@ function intakeUnas() {
       label: '¿Qué tipo de trabajo es?',
       help: 'Se suma la remoción para colocar el nuevo.',
       type: 'radio',
-      showIf: { q: 'removerUnas', in: ['si'] },
+      showIf: { q: 'dondeUnas', in: ['otro'] },
       options: [
         { value: 'semi', label: 'Esmaltado semipermanente', price: REMOCION_UNAS, minutes: 15 },
         { value: 'gel', label: 'Nivelación en gel o soft gel', price: REMOCION_UNAS, minutes: 20 },
         { value: 'capping', label: 'Capping acrílico', price: REMOCION_UNAS, minutes: 25 },
         { value: 'esculpidas', label: 'Esculpidas acrílicas', price: REMOCION_UNAS, minutes: 30 },
         { value: 'nose', label: 'No sé', price: REMOCION_UNAS, minutes: 30 },
+      ],
+    },
+    {
+      id: 'algunaVezUnas',
+      label: '¿Alguna vez te hiciste las uñas?',
+      type: 'radio',
+      showIf: { q: 'tieneTrabajoUnas', in: ['no'] },
+      options: [
+        { value: 'si', label: 'Sí' },
+        { value: 'no', label: 'No, sería la primera vez' },
       ],
     },
   ]
@@ -247,35 +239,33 @@ function estiloPestanas(kind) {
 }
 
 const intakePestanas = [
-  primeraVez,
-  {
-    id: 'algunaVezPestanas',
-    label: '¿Alguna vez te hiciste extensiones de pestañas?',
-    type: 'radio',
-    showIf: { q: 'primeraVez', in: ['si'] },
-    options: [
-      { value: 'si', label: 'Sí' },
-      { value: 'no', label: 'No, nunca' },
-    ],
-  },
   {
     id: 'tienePestanas',
     label: '¿Tenés extensiones puestas ahora?',
     type: 'radio',
-    showIf: { q: 'primeraVez', in: ['si'] },
     options: [
       { value: 'si', label: 'Sí' },
       { value: 'no', label: 'No' },
     ],
   },
   {
-    id: 'removerPestanas',
-    label: '¿Hay que remover un trabajo hecho por otra persona?',
+    id: 'dondePestanas',
+    label: '¿Dónde te las hiciste?',
     type: 'radio',
     showIf: { q: 'tienePestanas', in: ['si'] },
     options: [
-      { value: 'si', label: 'Sí, hay que sacarlas' },
-      { value: 'no', label: 'No' },
+      { value: 'urbana', label: 'En Urbana', help: 'Si tienen 21 días o menos, quizás te alcanza con un service.' },
+      { value: 'otro', label: 'En otro salón', help: 'Hay que removerlas antes del set nuevo.' },
+    ],
+  },
+  {
+    id: 'algunaVezPestanas',
+    label: '¿Alguna vez te hiciste extensiones de pestañas?',
+    type: 'radio',
+    showIf: { q: 'tienePestanas', in: ['no'] },
+    options: [
+      { value: 'si', label: 'Sí' },
+      { value: 'no', label: 'No, sería la primera vez' },
     ],
   },
   {
@@ -283,7 +273,7 @@ const intakePestanas = [
     label: '¿Qué técnica tenés puesta?',
     help: 'Se suma la remoción para colocar otro set.',
     type: 'radio',
-    showIf: { q: 'removerPestanas', in: ['si'] },
+    showIf: { q: 'dondePestanas', in: ['otro'] },
     options: [
       { value: 'ppp', label: 'Pelo por pelo / clásicas' },
       { value: 'humedo', label: 'Efecto húmedo (wet)' },
@@ -416,13 +406,11 @@ export const CATEGORIES = [
         price: 40800,
         minutes: 60, // ESTIMADA
         questions: [
-          primeraVez,
           {
             id: 'tienePestanas',
             label: '¿Tenés extensiones puestas ahora?',
-            help: 'Si tenés, se suma la remoción.',
+            help: 'Para el lifting hay que sacarlas, sean de Urbana o de otro salón.',
             type: 'radio',
-            showIf: { q: 'primeraVez', in: ['si'] },
             options: [
               { value: 'no', label: 'No' },
               { value: 'si', label: 'Sí, hay que sacarlas', price: 24000, minutes: 30 },

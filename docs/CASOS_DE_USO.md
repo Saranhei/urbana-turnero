@@ -25,7 +25,8 @@ Las preguntas sirven para estimar **cuánto dura** el turno (y así ofrecer hora
 - **Cantidad**: uñas con decoración simple o compleja.
 
 Preguntas que dependen de otras:
-- **Primera vez** (uñas y pestañas): si dice que sí, se pregunta si alguna vez se los hizo, si tiene algo puesto, si hay que remover un trabajo de otra persona y de qué tipo. La remoción suma precio y tiempo.
+- **Trabajo previo** (uñas y pestañas): no se pregunta si es la primera vez en Urbana, porque una clienta habitual puede haberse atendido en otro salón entre turno y turno. Se pregunta si tiene algo hecho ahora y dónde se lo hizo. Si es de otro salón, se pregunta el tipo o la técnica y se suma la remoción (precio y tiempo). Si no tiene nada, se pregunta si alguna vez se los hizo.
+- **Lifting**: si tiene extensiones puestas, se suma la remoción, sean de Urbana o de otro salón.
 - **Micropigmentación**: primera sesión o retoque (cambia precio y duración). Si es retoque, se pregunta si la primera fue en Urbana. Si es primera sesión, se pregunta si hay un trabajo previo en la zona.
 - Si una respuesta oculta preguntas, las respuestas de esas preguntas dejan de contar.
 

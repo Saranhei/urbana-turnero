@@ -8,7 +8,7 @@
  * Tiene la misma interfaz que tendrá la API real (src/api/http.js), así que el
  * resto de la app no cambia cuando se conecte Google Calendar y Mercado Pago.
  */
-import { PROFESSIONALS, findService } from '../data/catalog.js'
+import { PROFESSIONALS, findService, minutesWith } from '../data/catalog.js'
 import { quote, blockingReason, missingAnswers, requiredWarnings } from '../domain/quote.js'
 import { addDays, freeStarts, nowInStudio, workWindow, MIN_NOTICE } from '../domain/slots.js'
 import { normalizeEmail, normalizePhone, reminderChannels, validateContact } from '../domain/contact.js'
@@ -76,7 +76,7 @@ function slotsForDay(service, minutes, proChoice, dateStr) {
     const starts = freeStarts({
       window: workWindow(pro, service, dateStr),
       busy: busyFor(pro.id, dateStr),
-      duration: minutes,
+      duration: minutesWith(pro.id, service.id, minutes),
       notBefore,
     })
     for (const start of starts) {
@@ -133,9 +133,11 @@ export const demoApi = {
     if (!acceptedPolicies) throw new Error('Falta aceptar las políticas.')
     if (Object.keys(validateContact(contact)).length) throw new Error('Revisá tus datos.')
 
-    const { price, minutes, deposit } = quote(service, answers)
-    const slot = slotsForDay(service, minutes, proChoice, date).find((s) => s.start === start)
+    const { price, minutes: baseMinutes, deposit } = quote(service, answers)
+    const slot = slotsForDay(service, baseMinutes, proChoice, date).find((s) => s.start === start)
     if (!slot) throw new Error('Ese horario se acaba de ocupar. Elegí otro, por favor.')
+    const proId = slot.pros[0]
+    const minutes = minutesWith(proId, serviceId, baseMinutes)
 
     const email = normalizeEmail(contact.email)
     const phone = normalizePhone(contact.phone)
@@ -145,7 +147,7 @@ export const demoApi = {
     const booking = {
       id: crypto.randomUUID(),
       serviceId,
-      proId: slot.pros[0],
+      proId,
       date,
       start,
       minutes,

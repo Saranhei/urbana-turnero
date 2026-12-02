@@ -148,22 +148,21 @@ function intakeUnas() {
   return [removerUnas]
 }
 
+/**
+ * El diseño define cuánto tarda Angie. No se cuenta uña por uña: la
+ * decoración se cobra por uña en el estudio, así que no suma al total online.
+ */
 const decoracionManos = [
   {
-    id: 'decoSimple',
-    label: 'Uñas con decoración simple',
-    help: 'French, glitter, polvo aurora o chrome, baby color…',
-    type: 'count',
-    max: 10,
-    unit: { price: 480, minutes: 3 },
-  },
-  {
-    id: 'decoCompleja',
-    label: 'Uñas con decoración compleja',
-    help: 'Nail art, encapsulados, baby boomer, pedrería, dijes…',
-    type: 'count',
-    max: 10,
-    unit: { price: 960, minutes: 6 },
+    id: 'disenoUnas',
+    label: '¿Qué tipo de diseño querés?',
+    help: 'Las decoraciones se cobran por uña en el estudio: simple $480, compleja $960.',
+    type: 'radio',
+    options: [
+      { value: 'ninguno', label: 'Sin diseño', help: 'Solo color.' },
+      { value: 'simple', label: 'Diseño simple', help: 'French, glitter, polvo aurora o chrome, baby color…', minutes: 15 },
+      { value: 'complejo', label: 'Diseño complejo', help: 'Nail art, encapsulados, baby boomer, pedrería, dijes…', minutes: 30 },
+    ],
   },
 ]
 
@@ -276,13 +275,16 @@ const bySesion = (primera, retoque) => ({ by: 'sesion', values: { primera, retoq
 
 // ---------------------------------------------------------------------------
 // Profesionales. `schedule`: día de la semana (0 = domingo) → [desde, hasta] en horas.
+// `extraMinutes`: minutos que se suman a sus turnos, por categoría.
 // ---------------------------------------------------------------------------
 const LUN_A_SAB = { 1: [9, 18], 2: [9, 18], 3: [9, 18], 4: [9, 18], 5: [9, 18], 6: [9, 18] }
 
 export const PROFESSIONALS = [
   { id: 'angie', name: 'Angie', schedule: LUN_A_SAB },
   { id: 'anto', name: 'Anto', schedule: LUN_A_SAB },
-  { id: 'naty', name: 'Naty', schedule: { 6: [9, 18] } },
+  // Naty tarda un poco más que Anto en los servicios que hacen las dos:
+  // a sus turnos de pestañas se les suma media hora.
+  { id: 'naty', name: 'Naty', schedule: { 6: [9, 18] }, extraMinutes: { pestanas: 30 } },
 ]
 
 // ---------------------------------------------------------------------------
@@ -450,12 +452,14 @@ export const CATEGORIES = [
         minutes: 60, // ESTIMADA
         questions: [
           {
-            id: 'decoPies',
-            label: 'Uñas con decoración',
-            help: 'French, strass, nail art o pigmento.',
-            type: 'count',
-            max: 10,
-            unit: { price: 240, minutes: 3 },
+            id: 'disenoPies',
+            label: '¿Querés diseño?',
+            help: 'French, strass, nail art o pigmento. Se cobra $240 por uña en el estudio.',
+            type: 'radio',
+            options: [
+              { value: 'ninguno', label: 'Sin diseño', help: 'Solo color.' },
+              { value: 'con', label: 'Con diseño', minutes: 15 },
+            ],
           },
         ],
       },
@@ -660,6 +664,13 @@ export const STUDIO = {
   name: 'Urbana Beauty Studio',
   tagline: 'Un espacio íntimo pensado para vos',
   address: 'Av. Rivadavia 10850, 10°, Liniers, CABA',
+}
+
+/** Duración del turno con una profesional en particular (suma su tiempo extra). */
+export function minutesWith(proId, serviceId, baseMinutes) {
+  const pro = PROFESSIONALS.find((p) => p.id === proId)
+  const found = findService(serviceId)
+  return baseMinutes + (pro?.extraMinutes?.[found?.category.id] ?? 0)
 }
 
 export function findService(serviceId) {

@@ -13,6 +13,7 @@ Todo lo que ve la clienta sale de [`src/data/catalog.js`](../src/data/catalog.js
 - **Popup obligatorio**: agregar el aviso en `WARNINGS` y su id en `warnings` del servicio. Para que aparezca según una respuesta: `warning: { value: 'si', warning: 'idDelAviso' }` en la pregunta.
 - **Días u horarios especiales de un servicio**: `days: [2, 3, 4, 5]` (0 = domingo) u `hours: { 6: [9, 16.5] }`.
 - **Horario de una profesional**: `schedule` en `PROFESSIONALS`.
+- **Profesional que tarda más**: `extraMinutes: { pestanas: 30 }` en `PROFESSIONALS` (minutos extra por categoría).
 
 Después de cambiar algo, correr `npm test`.
 
@@ -34,7 +35,8 @@ Las duraciones marcadas `// ESTIMADA` en el código no están en el catálogo y 
 | Micropigmentación, primera sesión | 1 h 30 (pecas) a 3 h (cejas combinadas) |
 | Micropigmentación, retoque | 1 h a 1 h 30 |
 | Maquillaje / peinado / combo | 1 h 30 / 1 h 30 / 2 h 30 |
-| Decoración de uñas | +3 min por uña (simple), +6 min (compleja) |
+| Diseño de uñas | +15 min (simple), +30 min (complejo); pies con diseño +15 min |
+| Turnos de pestañas con Naty | +30 min sobre lo que tarda Anto |
 
 Otros puntos abiertos:
 

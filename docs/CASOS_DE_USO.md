@@ -22,10 +22,10 @@ Las preguntas sirven para estimar **cuánto dura** el turno (y así ofrecer hora
 
 - **Opción única** (indicador en forma de estrella): ej. técnica de cejas, largo de las esculpidas, diseño de pestañas.
 - **Varias opciones** (checkbox): extras como pestañas inferiores o laminado de cejas.
-- **Cantidad**: uñas con decoración simple o compleja.
 
 Preguntas que dependen de otras:
 - **Trabajo de otro salón** (uñas y extensiones): una sola pregunta, "¿Tenés un trabajo de otro salón para remover?". Si dice que sí, se suma la remoción ($12.000 y 30 min estimados), sin importar la técnica: todo se retira igual. No se pregunta si es la primera vez en Urbana, porque una clienta habitual puede haberse atendido en otro lado entre turno y turno; y si el trabajo es de Urbana, ya va con service.
+- **Diseño de uñas**: sin diseño, simple (+15 min) o complejo (+30 min). Sirve para estimar cuánto tarda Angie; la decoración se cobra por uña en el estudio, así que no suma al total online ni a la seña. En pies: sin diseño o con diseño (+15 min).
 - **Lifting**: si tiene extensiones puestas, se suma la remoción, sean de Urbana o de otro salón.
 - **Micropigmentación**: primera sesión o retoque (cambia precio y duración). Si es retoque, se pregunta si la primera fue en Urbana. Si es primera sesión, se pregunta si hay un trabajo previo en la zona.
 - Si una respuesta oculta preguntas, las respuestas de esas preguntas dejan de contar.
@@ -52,6 +52,7 @@ La clienta **no declara** ninguna condición de salud: solo confirma que leyó. 
 ## CU-04 · Elegir profesional, día y horario
 
 - Si el servicio lo hacen varias (pestañas y lifting: Anto o Naty), puede elegir una o "Me da igual". Con "Me da igual" se unen las agendas y debajo de cada horario se ve quién está libre.
+- Naty tarda un poco más que Anto: sus turnos de pestañas duran 30 minutos más. La duración que se ve y el hueco que se busca en la agenda dependen de quién atiende.
 - Solo se muestran días con al menos un horario libre en las próximas 4 semanas.
 - Un horario se ofrece solo si el turno entero (con la duración estimada) entra antes del cierre y no pisa otro turno.
 - No se ofrecen horarios con menos de 2 horas de anticipación.

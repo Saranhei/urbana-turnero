@@ -14,14 +14,18 @@ describe('quote', () => {
     expect(q.minutes).toBe(60)
   })
 
-  it('suma remoción de trabajo de otro salón y decoraciones por uña', () => {
-    const q = quote(svc('unas-capping'), {
-      removerUnas: 'si',
-      decoSimple: 4,
-      decoCompleja: 2,
-    })
-    expect(q.price).toBe(43000 + 12000 + 4 * 480 + 2 * 960)
-    expect(q.minutes).toBe(90 + 30 + 4 * 3 + 2 * 6)
+  it('suma remoción de otro salón; el diseño suma tiempo pero no precio online', () => {
+    const q = quote(svc('unas-capping'), { removerUnas: 'si', disenoUnas: 'complejo' })
+    expect(q.price).toBe(43000 + 12000)
+    expect(q.minutes).toBe(90 + 30 + 30)
+    expect(quote(svc('unas-nivelacion'), { removerUnas: 'no', disenoUnas: 'simple' }).minutes).toBe(75)
+  })
+
+  it('Naty suma media hora en pestañas; Anto no', async () => {
+    const { minutesWith } = await import('../data/catalog.js')
+    expect(minutesWith('naty', 'pestanas-set', 120)).toBe(150)
+    expect(minutesWith('anto', 'pestanas-set', 120)).toBe(120)
+    expect(minutesWith('naty', 'fac-basica', 60)).toBe(60)
   })
 
   it('ignora respuestas de preguntas que quedaron ocultas', () => {

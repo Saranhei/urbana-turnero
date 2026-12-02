@@ -29,7 +29,8 @@ export function CheckMark({ checked }) {
 const WHATSAPP = (import.meta.env.VITE_WHATSAPP_NUMBER ?? '').replace(/\D/g, '')
 
 /**
- * Link a WhatsApp de Anto con un mensaje precargado. El número se configura
+ * Link al WhatsApp del estudio con un mensaje precargado. Los textos hablan
+ * como equipo, sin nombrar a nadie. El número se configura
  * con VITE_WHATSAPP_NUMBER. Si todavía no está cargado, el link abre WhatsApp
  * con el mensaje listo para elegir a quién mandarlo (sirve para la demo).
  */
@@ -59,10 +60,10 @@ export function WhatsAppButton({ text = MENSAJES.info(), children = 'Escribinos 
 export const MENSAJES = {
   info: (serviceName) =>
     serviceName
-      ? `¡Hola Anto! Quería más info sobre ${serviceName}.`
-      : '¡Hola Anto! Quería más info sobre los servicios de Urbana.',
+      ? `¡Hola! Quería más info sobre ${serviceName}.`
+      : '¡Hola! Quería más info sobre los servicios de Urbana.',
   sinHorario: (serviceName, proName) =>
-    `¡Hola Anto! Quería sacar turno para ${serviceName}${proName ? ` con ${proName}` : ''}, pero no encontré un horario que me sirva. ¿Tienen algún otro disponible?`,
+    `¡Hola! Quería sacar turno para ${serviceName}${proName ? ` con ${proName}` : ''}, pero no encontré un horario que se acomode. ¿Tienen algún otro disponible?`,
 }
 
 export function StepTitle({ eyebrow, children, lead }) {

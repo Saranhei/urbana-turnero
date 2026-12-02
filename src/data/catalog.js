@@ -42,14 +42,14 @@ export const WARNINGS = {
     ],
     outro:
       'Si tenés alguna condición médica, tomás medicación o tenés un trabajo previo de micropigmentación, consultanos antes de reservar para evaluar tu caso.',
-    ack: 'Leí las contraindicaciones. No estoy en ninguna de estas situaciones, o ya lo consulté con Anto.',
+    ack: 'Leí las contraindicaciones. No estoy en ninguna de estas situaciones, o ya lo consulté con el estudio.',
     whatsapp: true,
   },
   microTrabajoPrevio: {
     title: 'Tenés un trabajo previo',
     intro:
-      'Antes de reservar necesitamos ver cómo está. Mandanos una foto o video de la zona por WhatsApp para que Anto te asesore.',
-    ack: 'Ya le mandé fotos a Anto y lo conversamos.',
+      'Antes de reservar necesitamos ver cómo está. Mandanos una foto o video de la zona por WhatsApp para que te asesoremos.',
+    ack: 'Ya les mandé fotos y lo conversamos.',
     whatsapp: true,
   },
   microCejasSesiones: {
@@ -253,7 +253,7 @@ function sesionMicro() {
         {
           value: 'no',
           label: 'No, en otro lugar',
-          block: 'Para retocar un trabajo hecho en otro lugar, Anto primero tiene que verlo. Escribinos por WhatsApp con una foto.',
+          block: 'Para retocar un trabajo hecho en otro lugar, primero tenemos que verlo. Escribinos por WhatsApp con una foto.',
         },
       ],
     },
@@ -373,7 +373,7 @@ export const CATEGORIES = [
   {
     id: 'unas',
     name: 'Uñas',
-    blurb: 'Gel, capping, esculpidas y pies. Con Angie.',
+    blurb: 'Gel, capping, esculpidas y pies.',
     services: [
       {
         id: 'unas-nivelacion',
@@ -479,7 +479,7 @@ export const CATEGORIES = [
   {
     id: 'micro',
     name: 'Micro\u00ADpigmentación',
-    blurb: 'Cejas, labios, párpados y pecas. Con Anto.',
+    blurb: 'Cejas, labios, párpados y pecas.',
     services: [
       {
         id: 'micro-cejas',
@@ -560,7 +560,7 @@ export const CATEGORIES = [
   {
     id: 'cejas',
     name: 'Cejas',
-    blurb: 'Diseño, perfilado, tinte y laminado. Con Anto.',
+    blurb: 'Diseño, perfilado, tinte y laminado.',
     services: [
       { id: 'cejas-diseno', name: 'Diseño + epilación con pinza', pros: ['anto'], price: 24000, minutes: 30, questions: [] },
       { id: 'cejas-mant', name: 'Mantenimiento de epilación (21 días)', pros: ['anto'], price: 18000, minutes: 20, questions: [] },
@@ -573,7 +573,7 @@ export const CATEGORIES = [
   {
     id: 'faciales',
     name: 'Faciales',
-    blurb: 'Limpiezas y tratamientos. Con Naty, los sábados.',
+    blurb: 'Limpiezas y tratamientos, los sábados.',
     services: [
       { id: 'fac-basica', name: 'Limpieza básica', pros: ['naty'], price: 40000, minutes: 60, questions: [] },
       { id: 'fac-profunda', name: 'Limpieza profunda', pros: ['naty'], price: 43000, minutes: 75, questions: [] },
@@ -617,7 +617,7 @@ export const CATEGORIES = [
   {
     id: 'maquillaje',
     name: 'Maquillaje & peinado',
-    blurb: 'Novias, quinces, invitadas, books. Con Anto.',
+    blurb: 'Novias, quinces, invitadas, books.',
     image: 'img/maquillaje.jpg',
     services: [
       {

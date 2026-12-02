@@ -44,7 +44,7 @@ export function WarningModal({ warning, step, total, onAccept, onCancel }) {
         )}
         {warning.outro && <p className="warning-outro">{warning.outro}</p>}
         {warning.whatsapp && (
-          <WhatsAppButton text={`¡Hola Anto! Quería consultar antes de reservar: ${warning.title}`} className="link-wa">
+          <WhatsAppButton text={`¡Hola! Quería consultar antes de reservar: ${warning.title}`} className="link-wa">
             Consultar por WhatsApp
           </WhatsAppButton>
         )}

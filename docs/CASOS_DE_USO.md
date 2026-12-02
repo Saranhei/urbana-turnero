@@ -44,14 +44,14 @@ Antes de elegir horario, cada aviso pendiente aparece en un popup con un check d
 | Micro cejas | Además: el procedimiento lleva 2 sesiones, bálsamo de regalo |
 | Micro labios | Además: sin efecto relleno, inflamación, 3 o más sesiones |
 | Micro párpados | Además: mínimo 2 sesiones, anestesia tópica |
-| Micro, con trabajo previo | Además: mandar fotos a Anto antes de reservar |
+| Micro, con trabajo previo | Además: mandar fotos al estudio antes de reservar |
 | Bronceado | Contraindicaciones de piel y alergias, y cómo prepararse |
 
 La clienta **no declara** ninguna condición de salud: solo confirma que leyó. Ver [SEGURIDAD.md](SEGURIDAD.md).
 
 ## CU-04 · Elegir profesional, día y horario
 
-- Si el servicio lo hacen varias (pestañas y lifting: Anto o Naty), puede elegir una o "Me da igual". Con "Me da igual" se unen las agendas y debajo de cada horario se ve quién está libre.
+- Si el servicio lo hacen varias (pestañas y lifting: Anto o Naty), puede elegir una o la opción conjunta "Anto o Naty". Con la opción conjunta se unen las agendas y debajo de cada horario se ve quién está libre.
 - Naty tarda un poco más que Anto: sus turnos de pestañas duran 30 minutos más, con un tope de 2 h (el peor caso, remoción + aplicación). La duración que se ve y el hueco que se busca en la agenda dependen de quién atiende.
 - Solo se muestran días con al menos un horario libre en las próximas 4 semanas.
 - Un horario se ofrece solo si el turno entero (con la duración estimada) entra antes del cierre y no pisa otro turno.
@@ -76,14 +76,14 @@ La clienta **no declara** ninguna condición de salud: solo confirma que leyó. 
 
 Micropigmentación capilar no tiene precio fijo: en lugar de reservar, la clienta ve un botón para escribir por WhatsApp. Lo mismo vale para maquillaje en domingos o feriados.
 
-## CU-08 · Escribirle a Anto por WhatsApp
+## CU-08 · Escribir al estudio por WhatsApp
 
-El número se configura con la variable `VITE_WHATSAPP_NUMBER`. Cada botón abre la conversación con un mensaje precargado según la situación:
+El número se configura con la variable `VITE_WHATSAPP_NUMBER`. Cada botón abre la conversación con un mensaje precargado según la situación. Los textos hablan como equipo y no nombran a nadie, para no forzar una cercanía con una clienta nueva:
 
 | Dónde | Mensaje precargado |
 |---|---|
-| Ícono de WhatsApp arriba a la derecha, en todas las pantallas | "¡Hola Anto! Quería más info sobre los servicios de Urbana." Si ya eligió un servicio, lo nombra. |
-| Debajo de los horarios: "¿No encontrás un horario que te sirva?" | "¡Hola Anto! Quería sacar turno para *servicio* (con *profesional*), pero no encontré un horario que me sirva. ¿Tienen algún otro disponible?" |
+| Ícono de WhatsApp arriba a la derecha, en todas las pantallas | "¡Hola! Quería más info sobre los servicios de Urbana." Si ya eligió un servicio, lo nombra. |
+| Debajo de los horarios: "¿No encontrás un turno que se acomode? Escribinos por WhatsApp y lo coordinamos." | "¡Hola! Quería sacar turno para *servicio* (con *profesional*), pero no encontré un horario que se acomode. ¿Tienen algún otro disponible?" |
 | Servicios sin reserva online (capilar) | Pide presupuesto del servicio. |
 | Popups de contraindicaciones y respuestas que bloquean | Consulta antes de reservar. |
 

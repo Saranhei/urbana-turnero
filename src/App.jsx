@@ -166,7 +166,7 @@ export default function App() {
           href={whatsappUrl(MENSAJES.info(service?.name))}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Escribile a Anto por WhatsApp"
+          aria-label="Escribinos por WhatsApp"
         >
           <WhatsAppIcon size={22} />
         </a>
@@ -197,7 +197,7 @@ export default function App() {
                           <h2>{s.name}</h2>
                           {s.description && <p>{s.description}</p>}
                         </div>
-                        <WhatsAppButton text={`¡Hola Anto! Quería pedir un presupuesto de ${s.name}.`}>Pedir presupuesto</WhatsAppButton>
+                        <WhatsAppButton text={`¡Hola! Quería pedir un presupuesto de ${s.name}.`}>Pedir presupuesto</WhatsAppButton>
                       </div>
                     ) : (
                       <button type="button" className="service" onClick={() => pickService(s.id)}>
@@ -224,7 +224,7 @@ export default function App() {
             {block && (
               <div className="blocker" role="alert">
                 <p>{block}</p>
-                <WhatsAppButton text={`¡Hola Anto! Quería consultar por ${service.name}.`} />
+                <WhatsAppButton text={`¡Hola! Quería consultar por ${service.name}.`} />
               </div>
             )}
             <button type="button" className="btn btn-primary btn-block" onClick={continueFromQuestions} disabled={Boolean(block)}>

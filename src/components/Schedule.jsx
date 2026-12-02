@@ -50,7 +50,7 @@ export function Schedule({ service, answers, minutes, value, onChange }) {
         <section className="block">
           <h2 className="block-title">¿Con quién?</h2>
           <div className="chips">
-            {[{ id: 'any', name: 'Me da igual' }, ...pros].map((p) => (
+            {[{ id: 'any', name: pros.map((p) => p.name).join(' o ') }, ...pros].map((p) => (
               <button
                 key={p.id}
                 type="button"
@@ -126,8 +126,8 @@ export function Schedule({ service, answers, minutes, value, onChange }) {
       >
         <WhatsAppIcon size={26} />
         <span>
-          <strong>¿No encontrás un horario que te sirva?</strong>
-          <span>Escribile a Anto por WhatsApp y lo coordinamos.</span>
+          <strong>¿No encontrás un turno que se acomode?</strong>
+          <span>Escribinos por WhatsApp y lo coordinamos.</span>
         </span>
       </a>
     </div>

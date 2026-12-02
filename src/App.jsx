@@ -9,7 +9,7 @@
  */
 import { useEffect, useMemo, useState } from 'react'
 import { api } from './api/index.js'
-import { CATEGORIES, STUDIO, WARNINGS, findService } from './data/catalog.js'
+import { CATEGORIES, STUDIO, WARNINGS, findService, minutesWith } from './data/catalog.js'
 import { blockingReason, formatDuration, formatPrice, missingAnswers, quote, requiredWarnings } from './domain/quote.js'
 import { formatLongDate, formatTime } from './domain/slots.js'
 import { Questions } from './components/Questions.jsx'
@@ -17,7 +17,7 @@ import { WarningModal } from './components/WarningModal.jsx'
 import { Schedule } from './components/Schedule.jsx'
 import { ContactStep } from './components/ContactStep.jsx'
 import { DoneStep } from './components/DoneStep.jsx'
-import { Sparkle, StepTitle, WhatsAppButton } from './components/ui.jsx'
+import { ChatIcon, MENSAJES, Sparkle, StepTitle, WhatsAppButton, whatsappUrl } from './components/ui.jsx'
 
 const BASE = import.meta.env.BASE_URL
 const EMPTY_CONTACT = { name: '', email: '', phone: '' }
@@ -140,6 +140,10 @@ export default function App() {
     }
   }
 
+  // Si ya se sabe quién atiende (eligió profesional u horario), la duración es la de ella.
+  const chosenPro = schedule.pros?.[0] ?? (schedule.proChoice !== 'any' ? schedule.proChoice : null)
+  const summaryMinutes = q && chosenPro ? minutesWith(chosenPro, serviceId, q.minutes) : q?.minutes
+
   const stepIndex = STEP_ORDER.indexOf(step)
   const showSummary = q && ['questions', 'schedule', 'contact'].includes(step)
 
@@ -157,7 +161,15 @@ export default function App() {
         <button type="button" className="brand" onClick={restart} aria-label="Ir al inicio">
           <img src={`${BASE}img/logo.jpg`} alt="Urbana Beauty Studio" />
         </button>
-        <span className="back-spacer" />
+        <a
+          className="wa-top"
+          href={whatsappUrl(MENSAJES.info(service?.name))}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Escribile a Anto por WhatsApp"
+        >
+          <ChatIcon />
+        </a>
       </header>
 
       {stepIndex > 0 && step !== 'done' && (
@@ -185,7 +197,7 @@ export default function App() {
                           <h2>{s.name}</h2>
                           {s.description && <p>{s.description}</p>}
                         </div>
-                        <WhatsAppButton text={`Hola, quería un presupuesto de ${s.name}.`}>Pedir presupuesto</WhatsAppButton>
+                        <WhatsAppButton text={`¡Hola Anto! Quería pedir un presupuesto de ${s.name}.`}>Pedir presupuesto</WhatsAppButton>
                       </div>
                     ) : (
                       <button type="button" className="service" onClick={() => pickService(s.id)}>
@@ -212,7 +224,7 @@ export default function App() {
             {block && (
               <div className="blocker" role="alert">
                 <p>{block}</p>
-                <WhatsAppButton text={`Hola, quería consultar por ${service.name}.`} />
+                <WhatsAppButton text={`¡Hola Anto! Quería consultar por ${service.name}.`} />
               </div>
             )}
             <button type="button" className="btn btn-primary btn-block" onClick={continueFromQuestions} disabled={Boolean(block)}>
@@ -254,7 +266,7 @@ export default function App() {
           <div>
             <p className="summary-name">{service.name}</p>
             <p className="summary-meta">
-              {q.minutes > 0 ? `aprox. ${formatDuration(q.minutes)}` : 'Elegí una opción'}
+              {summaryMinutes > 0 ? `aprox. ${formatDuration(summaryMinutes)}` : 'Elegí una opción'}
             </p>
           </div>
           {q.price > 0 && (

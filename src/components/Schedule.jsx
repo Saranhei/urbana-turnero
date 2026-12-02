@@ -4,6 +4,7 @@ import { api } from '../api/index.js'
 import { PROFESSIONALS, minutesWith } from '../data/catalog.js'
 import { formatDay, formatTime } from '../domain/slots.js'
 import { formatDuration } from '../domain/quote.js'
+import { ChatIcon, MENSAJES, whatsappUrl } from './ui.jsx'
 
 export function Schedule({ service, answers, minutes, value, onChange }) {
   const { proChoice, date, start } = value
@@ -68,7 +69,7 @@ export function Schedule({ service, answers, minutes, value, onChange }) {
         {days === null ? (
           <p className="muted">Buscando días libres…</p>
         ) : days.length === 0 ? (
-          <p className="muted">No hay días libres en las próximas semanas. Escribinos y lo vemos.</p>
+          <p className="muted">No hay días libres en las próximas semanas.</p>
         ) : (
           <div className="days" role="listbox" aria-label="Días disponibles">
             {days.map((d) => {
@@ -116,6 +117,19 @@ export function Schedule({ service, answers, minutes, value, onChange }) {
           )}
         </section>
       )}
+
+      <a
+        className="no-slot"
+        href={whatsappUrl(MENSAJES.sinHorario(service.name, proChoice !== 'any' ? proName(proChoice) : null))}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <ChatIcon size={20} />
+        <span>
+          <strong>¿No encontrás un horario que te sirva?</strong>
+          <span>Escribile a Anto por WhatsApp y lo coordinamos.</span>
+        </span>
+      </a>
     </div>
   )
 }

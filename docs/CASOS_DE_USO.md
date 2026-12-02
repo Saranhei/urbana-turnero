@@ -76,8 +76,21 @@ La clienta **no declara** ninguna condición de salud: solo confirma que leyó. 
 
 Micropigmentación capilar no tiene precio fijo: en lugar de reservar, la clienta ve un botón para escribir por WhatsApp. Lo mismo vale para maquillaje en domingos o feriados.
 
+## CU-08 · Escribirle a Anto por WhatsApp
+
+El número se configura con la variable `VITE_WHATSAPP_NUMBER`. Cada botón abre la conversación con un mensaje precargado según la situación:
+
+| Dónde | Mensaje precargado |
+|---|---|
+| Ícono de chat arriba a la derecha, en todas las pantallas | "¡Hola Anto! Quería más info sobre los servicios de Urbana." Si ya eligió un servicio, lo nombra. |
+| Debajo de los horarios: "¿No encontrás un horario que te sirva?" | "¡Hola Anto! Quería sacar turno para *servicio* (con *profesional*), pero no encontré un horario que me sirva. ¿Tienen algún otro disponible?" |
+| Servicios sin reserva online (capilar) | Pide presupuesto del servicio. |
+| Popups de contraindicaciones y respuestas que bloquean | Consulta antes de reservar. |
+
+Si el número todavía no está cargado, el link abre WhatsApp con el mensaje listo para elegir a quién mandarlo.
+
 ## Pendiente para la fase 2
 
-- CU-08 · Reprogramar o cancelar desde el link del recordatorio, aplicando la política de 48 h hábiles.
+- CU-11 · Reprogramar o cancelar desde el link del recordatorio, aplicando la política de 48 h hábiles.
 - CU-09 · La profesional ve sus turnos en su calendario, con los datos y las respuestas de la clienta en la descripción del evento.
 - CU-10 · Recordatorio automático por WhatsApp 2 días antes del turno.

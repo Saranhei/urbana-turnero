@@ -304,3 +304,20 @@ button.service:hover { border-color: var(--mauve); background: #fff; }
 }
 
 .calendar-links { display: grid; gap: 8px; margin-top: 16px; }
+
+/* ---------- WhatsApp ---------- */
+.wa-top {
+  justify-self: end; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line);
+  background: var(--paper); color: var(--plum); display: grid; place-items: center; transition: background 0.2s;
+}
+.wa-top:hover { background: var(--blush); }
+.no-slot {
+  display: flex; gap: 12px; align-items: center; margin: 4px 0 24px; padding: 14px 16px;
+  border-radius: var(--radius); border: 1px dashed var(--rose); color: var(--ink); text-decoration: none;
+  background: var(--paper); transition: background 0.2s, border-color 0.2s;
+}
+.no-slot:hover { background: #fff; border-color: var(--plum); }
+.no-slot svg { flex: none; color: var(--plum); }
+.no-slot > span { display: flex; flex-direction: column; font-size: 14px; }
+.no-slot strong { font-weight: 500; }
+.no-slot > span > span { color: var(--ink-soft); font-weight: 300; }

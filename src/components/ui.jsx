@@ -25,23 +25,49 @@ export function CheckMark({ checked }) {
   )
 }
 
-const WHATSAPP = import.meta.env.VITE_WHATSAPP_NUMBER ?? ''
+const WHATSAPP = (import.meta.env.VITE_WHATSAPP_NUMBER ?? '').replace(/\D/g, '')
 
-/** Link a WhatsApp del estudio. El número se configura por variable de entorno. */
-export function WhatsAppButton({ text, children = 'Escribinos por WhatsApp', className = 'btn btn-ghost' }) {
-  if (!WHATSAPP) {
-    return (
-      <span className={`${className} is-disabled`} title="Configurá VITE_WHATSAPP_NUMBER">
-        {children} <small>(número a configurar)</small>
-      </span>
-    )
-  }
-  const href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text ?? '¡Hola Urbana! Quería hacer una consulta.')}`
+/**
+ * Link a WhatsApp de Anto con un mensaje precargado. El número se configura
+ * con VITE_WHATSAPP_NUMBER. Si todavía no está cargado, el link abre WhatsApp
+ * con el mensaje listo para elegir a quién mandarlo (sirve para la demo).
+ */
+export function whatsappUrl(text) {
+  const message = encodeURIComponent(text)
+  return WHATSAPP ? `https://wa.me/${WHATSAPP}?text=${message}` : `https://wa.me/?text=${message}`
+}
+
+export function ChatIcon({ size = 18 }) {
   return (
-    <a className={className} href={href} target="_blank" rel="noopener noreferrer">
+    <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        d="M4 12a8 8 0 1 1 3.6 6.7L4 20l1.3-3.5A7.9 7.9 0 0 1 4 12z"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinejoin="round"
+      />
+      <path d="M9 10.5h6M9 13.5h4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+    </svg>
+  )
+}
+
+export function WhatsAppButton({ text = MENSAJES.info(), children = 'Escribinos por WhatsApp', className = 'btn btn-ghost' }) {
+  return (
+    <a className={className} href={whatsappUrl(text)} target="_blank" rel="noopener noreferrer">
       {children}
     </a>
   )
+}
+
+/** Mensajes precargados según la situación. */
+export const MENSAJES = {
+  info: (serviceName) =>
+    serviceName
+      ? `¡Hola Anto! Quería más info sobre ${serviceName}.`
+      : '¡Hola Anto! Quería más info sobre los servicios de Urbana.',
+  sinHorario: (serviceName, proName) =>
+    `¡Hola Anto! Quería sacar turno para ${serviceName}${proName ? ` con ${proName}` : ''}, pero no encontré un horario que me sirva. ¿Tienen algún otro disponible?`,
 }
 
 export function StepTitle({ eyebrow, children, lead }) {

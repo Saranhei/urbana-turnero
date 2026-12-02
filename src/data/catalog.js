@@ -278,16 +278,18 @@ const bySesion = (primera, retoque) => ({ by: 'sesion', values: { primera, retoq
 // Profesionales. `schedule`: día de la semana (0 = domingo) → [desde, hasta] en horas.
 // `extraMinutes`: minutos que se suman a sus turnos, por categoría.
 // `maxMinutes`: tope de duración de sus turnos, por categoría.
+// `calendarColor`: colorId del evento en Google Calendar. Todo va a UN solo
+// calendario y cada chica se distingue por color.
 // ---------------------------------------------------------------------------
 const LUN_A_SAB = { 1: [9, 18], 2: [9, 18], 3: [9, 18], 4: [9, 18], 5: [9, 18], 6: [9, 18] }
 
 export const PROFESSIONALS = [
-  { id: 'angie', name: 'Angie', schedule: LUN_A_SAB },
-  { id: 'anto', name: 'Anto', schedule: LUN_A_SAB },
+  { id: 'angie', name: 'Angie', schedule: LUN_A_SAB, calendarColor: '9' }, // azul (Arándano)
+  { id: 'anto', name: 'Anto', schedule: LUN_A_SAB, calendarColor: '4' }, // rosa (Flamenco)
   // Naty tarda un poco más que Anto en los servicios que hacen las dos: a sus
   // turnos de pestañas se les suma media hora, pero nunca pasan de 2 h
   // (el peor caso, remoción + aplicación).
-  { id: 'naty', name: 'Naty', schedule: { 6: [9, 18] }, extraMinutes: { pestanas: 30 }, maxMinutes: { pestanas: 120 } },
+  { id: 'naty', name: 'Naty', schedule: { 6: [9, 18] }, extraMinutes: { pestanas: 30 }, maxMinutes: { pestanas: 120 }, calendarColor: '10' }, // verde (Albahaca)
 ]
 
 // ---------------------------------------------------------------------------

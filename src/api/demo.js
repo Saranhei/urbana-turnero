@@ -8,13 +8,13 @@
  * Tiene la misma interfaz que tendrá la API real (src/api/http.js), así que el
  * resto de la app no cambia cuando se conecte Google Calendar y Mercado Pago.
  */
-import { PROFESSIONALS, findService, minutesWith } from '../data/catalog.js'
-import { quote, blockingReason, missingAnswers, requiredWarnings } from '../domain/quote.js'
-import { addDays, freeStarts, nowInStudio, workWindow, MIN_NOTICE } from '../domain/slots.js'
-import { normalizeEmail, normalizePhone, reminderChannels, validateContact } from '../domain/contact.js'
+import { findService, minutesWith } from '../data/catalog.js'
+import { quote } from '../domain/quote.js'
+import { addDays, nowInStudio } from '../domain/slots.js'
+import { normalizeEmail, normalizePhone, reminderChannels } from '../domain/contact.js'
+import { DAYS_AHEAD, slotsForDay as computeSlots, validateBookingRequest } from '../domain/booking.js'
 
 const STORAGE_KEY = 'urbana-demo-v1'
-const DAYS_AHEAD = 28
 
 function load() {
   try {
@@ -61,32 +61,8 @@ function busyFor(proId, dateStr) {
   return [...fakeBusy(proId, dateStr), ...booked]
 }
 
-function prosFor(service, proChoice) {
-  const pros = PROFESSIONALS.filter((p) => service.pros.includes(p.id))
-  return proChoice && proChoice !== 'any' ? pros.filter((p) => p.id === proChoice) : pros
-}
-
-/** Horarios libres de un día. Si se elige "cualquiera", une las agendas. */
-function slotsForDay(service, minutes, proChoice, dateStr) {
-  const now = nowInStudio()
-  if (dateStr < now.date) return []
-  const notBefore = dateStr === now.date ? now.minutes + MIN_NOTICE : 0
-  const byStart = new Map()
-  for (const pro of prosFor(service, proChoice)) {
-    const starts = freeStarts({
-      window: workWindow(pro, service, dateStr),
-      busy: busyFor(pro.id, dateStr),
-      duration: minutesWith(pro.id, service.id, minutes),
-      notBefore,
-    })
-    for (const start of starts) {
-      if (!byStart.has(start)) byStart.set(start, [])
-      byStart.get(start).push(pro.id)
-    }
-  }
-  return [...byStart.entries()]
-    .sort(([a], [b]) => a - b)
-    .map(([start, pros]) => ({ start, pros }))
+function slotsForDay(service, baseMinutes, proChoice, date) {
+  return computeSlots({ service, baseMinutes, proChoice, date, busyFor: (proId) => busyFor(proId, date) })
 }
 
 const delay = (ms) => new Promise((r) => setTimeout(r, ms))
@@ -120,20 +96,11 @@ export const demoApi = {
    * Crea la reserva. Igual que hará el backend real: recalcula precio y
    * duración, valida todo de nuevo y verifica que el horario siga libre.
    */
-  async createBooking({ serviceId, answers, proChoice, date, start, contact, acknowledgedWarnings, acceptedPolicies }) {
+  async createBooking(request) {
     await delay(500)
-    const found = findService(serviceId)
-    if (!found || found.service.consultOnly) throw new Error('Este servicio no se reserva online.')
-    const { service } = found
-
-    if (missingAnswers(service, answers).length) throw new Error('Faltan respuestas.')
-    if (blockingReason(service, answers)) throw new Error(blockingReason(service, answers))
-    const pending = requiredWarnings(service, answers).filter((w) => !acknowledgedWarnings?.includes(w))
-    if (pending.length) throw new Error('Falta confirmar que leíste los avisos.')
-    if (!acceptedPolicies) throw new Error('Falta aceptar las políticas.')
-    if (Object.keys(validateContact(contact)).length) throw new Error('Revisá tus datos.')
-
-    const { price, minutes: baseMinutes, deposit } = quote(service, answers)
+    const { serviceId, proChoice, date, start, contact } = request
+    const { service, quote: q } = validateBookingRequest(request)
+    const { price, minutes: baseMinutes, deposit } = q
     const slot = slotsForDay(service, baseMinutes, proChoice, date).find((s) => s.start === start)
     if (!slot) throw new Error('Ese horario se acaba de ocupar. Elegí otro, por favor.')
     const proId = slot.pros[0]

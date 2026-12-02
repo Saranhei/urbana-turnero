@@ -45,3 +45,4 @@ Para ver el botón de WhatsApp funcionando, copiá `.env.example` como `.env.loc
 - [Arquitectura](docs/ARQUITECTURA.md): cómo está armado y cómo se conecta el backend real.
 - [Catálogo](docs/CATALOGO.md): cómo editar servicios y preguntas, y qué datos faltan confirmar.
 - [Seguridad](docs/SEGURIDAD.md): credenciales, datos personales y validaciones.
+- [Google Calendar](docs/GOOGLE_CALENDAR.md): cómo conectar el calendario de Urbana (paso a paso).

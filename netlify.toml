@@ -7,6 +7,12 @@
 
 [build.environment]
   NODE_VERSION = "22"
+  # En Netlify la app usa las funciones reales (Google Calendar).
+  VITE_API_MODE = "live"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
 
 [[headers]]
   for = "/*"

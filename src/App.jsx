@@ -322,6 +322,13 @@ function Home({ onPick }) {
 }
 
 function DemoBanner() {
+  if (api.mode === 'live') {
+    return (
+      <div className="demo-banner">
+        <span>Prueba · los turnos se agendan en el calendario de prueba y la seña es simulada.</span>
+      </div>
+    )
+  }
   const reset = () => {
     api.resetDemo()
     window.location.reload()

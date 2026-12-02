@@ -1,8 +1,9 @@
 /**
- * Punto único de acceso a la API. Hoy solo existe el modo demo; cuando estén
- * las funciones de Netlify (Google Calendar, Mercado Pago, WhatsApp) se suma
- * src/api/http.js con la misma interfaz y se elige con VITE_API_MODE=live.
+ * Punto único de acceso a la API.
+ * - demo (por defecto, GitHub Pages): todo simulado en el navegador.
+ * - live (VITE_API_MODE=live, Netlify): Google Calendar real vía funciones.
  */
 import { demoApi } from './demo.js'
+import { httpApi } from './http.js'
 
-export const api = demoApi
+export const api = import.meta.env.VITE_API_MODE === 'live' ? httpApi : demoApi

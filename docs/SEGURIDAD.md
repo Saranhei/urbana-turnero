@@ -5,7 +5,9 @@
 - **Ninguna credencial en el código.** El único valor configurable de la demo, `VITE_WHATSAPP_NUMBER`, es público (aparece en cualquier link `wa.me`) y se carga por variable de entorno.
 - `.env` y `.env.*` están en `.gitignore`. Solo se sube `.env.example`, sin valores.
 - **Regla de Vite**: todo lo que empieza con `VITE_` termina en el JavaScript que descarga el navegador. Las credenciales de la fase 2 (Google, Mercado Pago, WhatsApp, Supabase) **no llevan ese prefijo** y viven solo en las variables de entorno de Netlify, accesibles únicamente desde las funciones del servidor.
-- El refresh token de Google se pide con el permiso mínimo (`calendar.events` y `calendar.freebusy`), no con acceso completo a la cuenta.
+- El refresh token de Google se pide con el permiso mínimo (`calendar.events`), no con acceso completo a la cuenta. El mail de la cuenta de Urbana tampoco está en el código: es la variable `GOOGLE_CALENDAR_ID`.
+- `/api/confirm-deposit` (marcar seña pagada sin cobrar) solo existe si `DEMO_PAYMENTS=true`. Hay que sacar esa variable cuando se conecte Mercado Pago.
+- Los errores de Google se registran en el log de Netlify; a la clienta le llega un mensaje genérico.
 - Para la fase 2 se usa la *service role key* de Supabase solo en el servidor. El navegador nunca habla directo con la base.
 
 ## Datos de salud
